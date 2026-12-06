@@ -1,0 +1,47 @@
+{
+  "config.json": {
+    "status": "NOT RECONCILED",
+    "counts": {
+      "REC001": 1,
+      "REC002": 4,
+      "REC003": 3,
+      "REC004": 1,
+      "REC005": 1,
+      "REC006": 5,
+      "REC007": 2,
+      "REC008": 1,
+      "REC009": 0,
+      "REC010": 0
+    }
+  },
+  "clean_config.json": {
+    "status": "RECONCILED",
+    "counts": {
+      "REC001": 0,
+      "REC002": 0,
+      "REC003": 0,
+      "REC004": 0,
+      "REC005": 0,
+      "REC006": 0,
+      "REC007": 0,
+      "REC008": 0,
+      "REC009": 0,
+      "REC010": 0
+    }
+  },
+  "offset_config.json": {
+    "status": "NOT RECONCILED",
+    "counts": {
+      "REC001": 0,
+      "REC002": 0,
+      "REC003": 0,
+      "REC004": 0,
+      "REC005": 0,
+      "REC006": 2,
+      "REC007": 0,
+      "REC008": 0,
+      "REC009": 0,
+      "REC010": 1
+    }
+  }
+}

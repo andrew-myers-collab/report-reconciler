@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python --version
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo
+        run: |
+          python tools/gen_samples.py
+          python -m recon run --config samples/clean_config.json --prepared-by "Demo Preparer" --date 2026-12-01 --out-dir ci_out
+          python -m recon signoff ci_out/summary.json --reviewer "Demo Reviewer" --date 2026-12-01 --meaning approved
+          python -m recon verify ci_out/summary.json --config samples/clean_config.json

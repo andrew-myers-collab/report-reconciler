@@ -1,0 +1,44 @@
+{
+  "name": "open-orders-migration",
+  "left": {
+    "type": "csv",
+    "path": "old_report.csv"
+  },
+  "right": {
+    "type": "sqlite",
+    "path": "new.db",
+    "query": "SELECT order_id, line_no, qty, amount, ship_date FROM open_orders"
+  },
+  "keys": [
+    "order_id",
+    "line_no"
+  ],
+  "map": {
+    "amount": "amount",
+    "qty": "qty",
+    "ship_date": "ship_date"
+  },
+  "columns": {
+    "qty": {
+      "type": "number",
+      "abs_tol": 0
+    },
+    "amount": {
+      "type": "number",
+      "abs_tol": 0.01,
+      "rel_tol": 0,
+      "total_abs_tol": 0.05
+    },
+    "ship_date": {
+      "type": "date"
+    }
+  },
+  "text": {
+    "trim": true,
+    "casefold": false
+  },
+  "csv": {
+    "delimiter": ",",
+    "encoding": "utf-8-sig"
+  }
+}
