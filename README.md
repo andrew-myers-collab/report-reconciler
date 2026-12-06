@@ -1,5 +1,7 @@
 # report-reconciler
 
+[![ci](https://github.com/andrew-myers-collab/report-reconciler/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/report-reconciler/actions/workflows/ci.yml)
+
 When a report moves to a new system or a new query, people compare the old and new output by eye. Small key-level differences hide inside totals that look the same. `recon` compares two sources (a CSV file or a read-only sqlite query) by row count, column totals, and each key, with tolerances. It writes a summary that a preparer and a reviewer sign off. The summary is tied to the exact input files by SHA-256 hash.
 
 ## Quick start
